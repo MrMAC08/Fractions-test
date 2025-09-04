@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fractions Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .visual-fraction {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        
+        .circle-fraction {
+            width: 80px;
+            height: 80px;
+            border: 3px solid #333;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto 10px;
+            overflow: hidden;
+        }
+        
+        .circle-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff6b6b;
+            transform-origin: center;
+        }
+        
+        .rectangle-fraction {
+            width: 120px;
+            height: 60px;
+            border: 3px solid #333;
+            margin: 0 auto 10px;
+            display: flex;
+        }
+        
+        .rectangle-part {
+            flex: 1;
+            border-right: 2px solid #333;
+        }
+        
+        .rectangle-part:last-child {
+            border-right: none;
+        }
+        
+        .rectangle-part.filled {
+            background: #4ecdc4;
+        }
+        
+        .number-line {
+            width: 100%;
+            height: 100px;
+            position: relative;
+            margin: 30px 0;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 30px 20px;
+        }
+        
+        .line {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 2px;
+        }
+        
+        .tick {
+            position: absolute;
+            width: 3px;
+            height: 30px;
+            background: #333;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 1px;
+        }
+        
+        .tick-label {
+            position: absolute;
+            top: 80%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        .answer-box {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            width: 80px;
+            text-align: center;
+            font-size: 16px;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .fraction-display {
+            display: inline-block;
+            text-align: center;
+            margin: 0 10px;
+            font-size: 1.2em;
+        }
+        
+        .numerator {
+            border-bottom: 2px solid #333;
+            padding-bottom: 2px;
+        }
+        
+        .denominator {
+            padding-top: 2px;
+        }
+        
+        .ordering-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .fraction-card {
+            background: #e8f4f8;
+            border: 2px solid #4ecdc4;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            min-width: 60px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .visual-addition {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .plus-sign, .equals-sign {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔢 Fractions Test 🔢</h1>
+            <p>Complete all sections carefully. Show your working where needed!</p>
+            <div style="margin-top: 20px;">
+                <label for="studentName" style="font-size: 1.2em; margin-right: 10px;">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your full name" style="padding: 10px; border-radius: 8px; border: 2px solid white; font-size: 1.1em; width: 250px;">
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Section 1: Identifying Fractions with Visuals -->
+            <div class="section">
+                <h2>📊 Section 1: Identifying Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">1</span>
+                    <strong>What fraction is shown by each shape?</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap;">
+                        <div class="visual-fraction">
+                            <div class="circle-fraction">
+                                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#ff6b6b 0deg 216deg, transparent 216deg 360deg); border: 3px solid #333;"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(0deg);"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(72deg);"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(144deg);"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(216deg);"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(288deg);"></div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q1a" placeholder="?">
+                        </div>
+                        
+                        <div class="visual-fraction">
+                            <div class="rectangle-fraction">
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q1b" placeholder="?">
+                        </div>
+                        
+                        <div class="visual-fraction">
+                            <div style="display: flex; gap: 5px; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                <div class="circle-fraction">
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: #ff6b6b; border: 3px solid #333;"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(0deg);"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(120deg);"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(240deg);"></div>
+                                </div>
+                                <div class="circle-fraction">
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#ff6b6b 0deg 120deg, transparent 120deg 360deg); border: 3px solid #333;"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(0deg);"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(120deg);"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; width: 2px; height: 50%; background: #333; transform-origin: bottom; transform: translate(-50%, -100%) rotate(240deg);"></div>
+                                </div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q1c" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">2</span>
+                    <strong>Which of these fractions are improper fractions? Circle them:</strong>
+                    
+                    <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                        <div class="fraction-card">
+                            <div class="fraction-display">
+                                <div class="numerator">3</div>
+                                <div class="denominator">4</div>
+                            </div>
+                        </div>
+                        <div class="fraction-card">
+                            <div class="fraction-display">
+                                <div class="numerator">7</div>
+                                <div class="denominator">5</div>
+                            </div>
+                        </div>
+                        <div class="fraction-card">
+                            <div class="fraction-display">
+                                <div class="numerator">2</div>
+                                <div class="denominator">3</div>
+                            </div>
+                        </div>
+                        <div class="fraction-card">
+                            <div class="fraction-display">
+                                <div class="numerator">9</div>
+                                <div class="denominator">8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Number Line -->
+            <div class="section">
+                <h2>📏 Section 2: Fractions on a Number Line</h2>
+                
+                <div class="question">
+                    <span class="question-number">3</span>
+                    <strong>What fractions are marked by the arrows?</strong>
+                    
+                    <div class="number-line">
+                        <div class="line"></div>
+                        <div class="tick" style="left: 0%;"><div class="tick-label">0</div></div>
+                        <div class="tick" style="left: 12.5%; height: 20px;"></div>
+                        <div class="tick" style="left: 25%;"><div class="tick-label">¼</div></div>
+                        <div class="tick" style="left: 37.5%; height: 20px;"></div>
+                        <div class="tick" style="left: 50%;"><div class="tick-label">½</div></div>
+                        <div class="tick" style="left: 62.5%; height: 20px;"></div>
+                        <div class="tick" style="left: 75%;"><div class="tick-label">¾</div></div>
+                        <div class="tick" style="left: 87.5%; height: 20px;"></div>
+                        <div class="tick" style="left: 100%;"><div class="tick-label">1</div></div>
+                        <div style="position: absolute; left: 12.5%; top: -10px; color: red; font-size: 20px;">↓A</div>
+                        <div style="position: absolute; left: 87.5%; top: -10px; color: blue; font-size: 20px;">↓B</div>
+                    </div>
+                    
+                    <p>A = <input type="text" class="answer-box" data-question="q3a" placeholder="?"> &nbsp;&nbsp;&nbsp; B = <input type="text" class="answer-box" data-question="q3b" placeholder="?"></p>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">4</span>
+                    <strong>What fractions are marked by the arrows?</strong>
+                    
+                    <div class="number-line">
+                        <div class="line"></div>
+                        <div class="tick" style="left: 0%;"><div class="tick-label">0</div></div>
+                        <div class="tick" style="left: 10%; height: 20px;"></div>
+                        <div class="tick" style="left: 20%;"><div class="tick-label">⅕</div></div>
+                        <div class="tick" style="left: 30%; height: 20px;"></div>
+                        <div class="tick" style="left: 40%;"><div class="tick-label">⅖</div></div>
+                        <div class="tick" style="left: 50%; height: 20px;"></div>
+                        <div class="tick" style="left: 60%;"><div class="tick-label">⅗</div></div>
+                        <div class="tick" style="left: 70%; height: 20px;"></div>
+                        <div class="tick" style="left: 80%;"><div class="tick-label">⅘</div></div>
+                        <div class="tick" style="left: 90%; height: 20px;"></div>
+                        <div class="tick" style="left: 100%;"><div class="tick-label">1</div></div>
+                        <div style="position: absolute; left: 10%; top: -10px; color: red; font-size: 20px;">↓A</div>
+                        <div style="position: absolute; left: 50%; top: -10px; color: blue; font-size: 20px;">↓B</div>
+                    </div>
+                    
+                    <p>A = <input type="text" class="answer-box" data-question="q4a" placeholder="?"> &nbsp;&nbsp;&nbsp; B = <input type="text" class="answer-box" data-question="q4b" placeholder="?"></p>
+                </div>
+            </div>
+            
+            <!-- Section 3: Ordering Fractions -->
+            <div class="section">
+                <h2>🔢 Section 3: Ordering Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">5</span>
+                    <strong>Put these fractions in order from smallest to largest by writing 1, 2, 3, 4 in the boxes:</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div style="text-align: center;">
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q5a" placeholder="?" style="width: 50px; margin-top: 10px;">
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">2</div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q5b" placeholder="?" style="width: 50px; margin-top: 10px;">
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">3</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q5c" placeholder="?" style="width: 50px; margin-top: 10px;">
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">8</div>
+                            </div>
+                            <input type="text" class="answer-box" data-question="q5d" placeholder="?" style="width: 50px; margin-top: 10px;">
+                        </div>
+                    </div>
+                    
+                    <p style="font-size: 0.9em; color: #666; margin: 10px 0;">💡 Tip: 1 = smallest, 4 = largest. Think about which fractions are bigger!</p>
+                </div>
+            </div>
+            
+            <!-- Section 4: Simplifying and Equivalent Fractions -->
+            <div class="section">
+                <h2>⚖️ Section 4: Simplifying & Equivalent Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">6</span>
+                    <strong>Simplify these fractions to their lowest terms:</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">6</div>
+                                <div class="denominator">9</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q6a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">8</div>
+                                <div class="denominator">12</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q6b" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">15</div>
+                                <div class="denominator">20</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q6c" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">7</span>
+                    <strong>Find the missing numbers to make equivalent fractions:</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            = 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator"><input type="text" class="answer-box" data-question="q7a" style="width: 40px;" placeholder="?"></div>
+                                <div class="denominator">12</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">3</div>
+                                <div class="denominator">5</div>
+                            </div>
+                            = 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">15</div>
+                                <div class="denominator"><input type="text" class="answer-box" data-question="q7b" style="width: 40px;" placeholder="?"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5: Converting Fractions -->
+            <div class="section">
+                <h2>🔄 Section 5: Converting Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">8</span>
+                    <strong>Convert these improper fractions to mixed numbers:</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">7</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q8a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">11</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q8b" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">13</div>
+                                <div class="denominator">5</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q8c" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">9</span>
+                    <strong>Convert these mixed numbers to improper fractions:</strong>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            2<div class="fraction-display" style="font-size: 1.2em; display: inline-block;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q9a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            3<div class="fraction-display" style="font-size: 1.2em; display: inline-block;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">5</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q9b" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            1<div class="fraction-display" style="font-size: 1.2em; display: inline-block;">
+                                <div class="numerator">3</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q9c" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 6: Addition with Visuals -->
+            <div class="section">
+                <h2>➕ Section 6: Adding Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">10</span>
+                    <strong>Add these fractions using the visual help:</strong>
+                    <p style="font-size: 0.9em; color: #666; margin: 5px 0;">💡 Remember to simplify your answer if possible!</p>
+                    
+                    <div class="visual-addition">
+                        <div class="visual-fraction">
+                            <div class="rectangle-fraction">
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                            </div>
+                            <div class="fraction-display">
+                                <div class="numerator">2</div>
+                                <div class="denominator">4</div>
+                            </div>
+                        </div>
+                        
+                        <div class="plus-sign">+</div>
+                        
+                        <div class="visual-fraction">
+                            <div class="rectangle-fraction">
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                            </div>
+                            <div class="fraction-display">
+                                <div class="numerator">1</div>
+                                <div class="denominator">4</div>
+                            </div>
+                        </div>
+                        
+                        <div class="equals-sign">=</div>
+                        
+                        <input type="text" class="answer-box" data-question="q14" placeholder="?">
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">11</span>
+                    <strong>Add these fractions (same denominators):</strong>
+                    <p style="font-size: 0.9em; color: #666; margin: 5px 0;">💡 Remember to simplify your answer if possible!</p>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">3</div>
+                                <div class="denominator">7</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">7</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q11a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">6</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">4</div>
+                                <div class="denominator">6</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q11b" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">12</span>
+                    <strong>Add these fractions (one denominator is a multiple of the other):</strong>
+                    <p style="font-size: 0.9em; color: #666; margin: 5px 0;">💡 Remember to simplify your answer if possible!</p>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">2</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q12a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">6</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q12b" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">13</span>
+                    <strong>Add these fractions (find common denominator):</strong>
+                    <p style="font-size: 0.9em; color: #666; margin: 5px 0;">💡 Remember to simplify your answer if possible!</p>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q13a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">5</div>
+                            </div>
+                            + 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q13b" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 7: Subtraction -->
+            <div class="section">
+                <h2>➖ Section 7: Subtracting Fractions</h2>
+                
+                <div class="question">
+                    <span class="question-number">14</span>
+                    <strong>Subtract these fractions using the visual help:</strong>
+                    
+                    <div class="visual-addition">
+                        <div class="visual-fraction">
+                            <div class="rectangle-fraction">
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                            </div>
+                            <div class="fraction-display">
+                                <div class="numerator">3</div>
+                                <div class="denominator">5</div>
+                            </div>
+                        </div>
+                        
+                        <div style="font-size: 2em; font-weight: bold; color: #667eea;">−</div>
+                        
+                        <div class="visual-fraction">
+                            <div class="rectangle-fraction">
+                                <div class="rectangle-part filled"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                                <div class="rectangle-part"></div>
+                            </div>
+                            <div class="fraction-display">
+                                <div class="numerator">1</div>
+                                <div class="denominator">5</div>
+                            </div>
+                        </div>
+                        
+                        <div class="equals-sign">=</div>
+                        
+                        <input type="text" class="answer-box" data-question="q14" placeholder="?">
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <span class="question-number">15</span>
+                    <strong>Subtract these fractions:</strong>
+                    <p style="font-size: 0.9em; color: #666; margin: 5px 0;">💡 Remember to simplify your answer if possible!</p>
+                    
+                    <div style="display: flex; gap: 30px; margin: 20px 0; flex-wrap: wrap; align-items: center;">
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">5</div>
+                                <div class="denominator">8</div>
+                            </div>
+                            − 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">8</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q15a" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">3</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            − 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">8</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q15b" placeholder="?">
+                        </div>
+                        
+                        <div>
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">2</div>
+                                <div class="denominator">3</div>
+                            </div>
+                            − 
+                            <div class="fraction-display" style="font-size: 1.5em;">
+                                <div class="numerator">1</div>
+                                <div class="denominator">4</div>
+                            </div>
+                            = <input type="text" class="answer-box" data-question="q15c" placeholder="?">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="checkAnswers()">🎯 Check My Answers</button>
+        </div>
+    </div>
+    
+    <script>
+        // Correct answers for each question
+        const correctAnswers = {
+            'q1a': ['3/5', '⅗', '0.6'],
+            'q1b': ['5/8', '⅝', '0.625'],
+            'q1c': ['4/3', '1⅓', '1 1/3', '1.33'],
+            'q3a': ['1/8', '⅛', '0.125'],
+            'q3b': ['7/8', '⅞', '0.875'],
+            'q4a': ['1/10', '0.1'],
+            'q4b': ['1/2', '½', '0.5'],
+            'q5a': ['2'],
+            'q5b': ['3'],
+            'q5c': ['4'],
+            'q5d': ['1'],
+            'q6a': ['2/3', '⅔', '6/9'],
+            'q6b': ['2/3', '⅔', '8/12'],
+            'q6c': ['3/4', '¾', '15/20'],
+            'q7a': ['8'],
+            'q7b': ['25'],
+            'q8a': ['2 1/3', '2⅓', '7/3'],
+            'q8b': ['2 3/4', '2¾', '11/4'],
+            'q8c': ['2 3/5', '2⅗', '13/5'],
+            'q9a': ['7/3'],
+            'q9b': ['17/5'],
+            'q9c': ['7/4'],
+            'q10': ['3/4', '¾', '6/8', '9/12'],
+            'q11a': ['5/7'],
+            'q11b': ['5/6', '10/12'],
+            'q12a': ['3/4', '¾', '6/8'],
+            'q12b': ['5/6', '10/12'],
+            'q13a': ['7/12'],
+            'q13b': ['11/15'],
+            'q14': ['2/5', '⅖'],
+            'q15a': ['3/8', '⅜'],
+            'q15b': ['5/8', '⅝'],
+            'q15c': ['5/12']
+        };
+
+        function checkAnswers() {
+            const answers = document.querySelectorAll('.answer-box[data-question]');
+            let correct = 0;
+            let total = answers.length;
+            let results = [];
+            
+            answers.forEach(answer => {
+                const questionId = answer.getAttribute('data-question');
+                const studentAnswer = answer.value.trim();
+                const correctOptions = correctAnswers[questionId] || [];
+                
+                let isCorrect = false;
+                if (studentAnswer !== '') {
+                    isCorrect = correctOptions.some(option => 
+                        studentAnswer.toLowerCase() === option.toLowerCase()
+                    );
+                }
+                
+                if (isCorrect) {
+                    correct++;
+                    answer.style.backgroundColor = '#e8f5e8';
+                    answer.style.borderColor = '#4caf50';
+                    answer.style.color = '#2e7d32';
+                    answer.readOnly = true;
+                    // Add checkmark
+                    if (!answer.nextElementSibling || !answer.nextElementSibling.classList.contains('check-mark')) {
+                        const checkmark = document.createElement('span');
+                        checkmark.innerHTML = ' ✓';
+                        checkmark.className = 'check-mark';
+                        checkmark.style.color = '#4caf50';
+                        checkmark.style.fontWeight = 'bold';
+                        answer.parentNode.insertBefore(checkmark, answer.nextSibling);
+                    }
+                } else if (studentAnswer !== '') {
+                    answer.style.backgroundColor = '#ffebee';
+                    answer.style.borderColor = '#f44336';
+                    answer.style.color = '#c62828';
+                    answer.readOnly = true;
+                    // Add correct answer display
+                    if (!answer.nextElementSibling || !answer.nextElementSibling.classList.contains('correct-answer')) {
+                        const correctDisplay = document.createElement('span');
+                        correctDisplay.innerHTML = ` ✗ (${correctOptions[0]})`;
+                        correctDisplay.className = 'correct-answer';
+                        correctDisplay.style.color = '#f44336';
+                        correctDisplay.style.fontWeight = 'bold';
+                        correctDisplay.style.fontSize = '0.9em';
+                        answer.parentNode.insertBefore(correctDisplay, answer.nextSibling);
+                    }
+                } else {
+                    answer.style.backgroundColor = '#fff3e0';
+                    answer.style.borderColor = '#ff9800';
+                    answer.readOnly = true;
+                }
+                
+                // Store result for copying (include all questions, even empty ones)
+                if (questionId) {
+                    results.push({
+                        question: questionId,
+                        studentAnswer: studentAnswer || '(no answer)',
+                        correct: isCorrect,
+                        correctAnswer: correctOptions[0]
+                    });
+                }
+            });
+            
+            const percentage = Math.round((correct / total) * 100);
+            
+            // Get student name
+            const studentName = document.getElementById('studentName').value.trim() || 'Student';
+            
+            // Create detailed results for copying
+            let resultText = `FRACTIONS TEST RESULTS\n`;
+            resultText += `Student: ${studentName}\n`;
+            resultText += `Score: ${correct}/${total} (${percentage}%)\n\n`;
+            resultText += `DETAILED BREAKDOWN:\n`;
+            
+            results.forEach(result => {
+                const status = result.correct ? '✓ CORRECT' : '✗ INCORRECT';
+                resultText += `${result.question}: ${result.studentAnswer} - ${status}`;
+                if (!result.correct) {
+                    resultText += ` (Answer: ${result.correctAnswer})`;
+                }
+                resultText += `\n`;
+            });
+            
+            // Show results popup
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                max-width: 500px; max-height: 70vh; overflow-y: auto; z-index: 1000;
+                font-family: 'Comic Sans MS', cursive;
+            `;
+            
+            popup.innerHTML = `
+                <h2 style="color: #667eea; margin-bottom: 20px;">🎯 Test Results</h2>
+                <p style="font-size: 1.2em; margin-bottom: 15px;">Score: <strong>${correct}/${total} (${percentage}%)</strong></p>
+                <p style="margin-bottom: 20px;">${percentage >= 80 ? '🌟 Excellent work!' : percentage >= 60 ? '👍 Good effort!' : '💪 Keep practicing!'}</p>
+                <button onclick="copyResults()" style="background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-right: 10px; cursor: pointer;">📋 Copy Results</button>
+                <button onclick="closePopup()" style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Close</button>
+            `;
+            
+            // Add backdrop
+            const backdrop = document.createElement('div');
+            backdrop.style.cssText = `
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: rgba(0,0,0,0.5); z-index: 999;
+            `;
+            
+            document.body.appendChild(backdrop);
+            document.body.appendChild(popup);
+            
+            // Store results for copying
+            window.testResults = resultText;
+            
+            window.copyResults = function() {
+                // Create a temporary textarea element
+                const textArea = document.createElement('textarea');
+                textArea.value = window.testResults;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                
+                try {
+                    // Select and copy the text
+                    textArea.focus();
+                    textArea.select();
+                    textArea.setSelectionRange(0, 99999); // For mobile devices
+                    
+                    // Try the modern clipboard API first
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(window.testResults).then(() => {
+                            document.body.removeChild(textArea);
+                            showCopySuccess();
+                        }).catch(() => {
+                            // Fallback to execCommand
+                            const successful = document.execCommand('copy');
+                            document.body.removeChild(textArea);
+                            if (successful) {
+                                showCopySuccess();
+                            } else {
+                                showTextToCopy();
+                            }
+                        });
+                    } else {
+                        // Use execCommand for older browsers
+                        const successful = document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        if (successful) {
+                            showCopySuccess();
+                        } else {
+                            showTextToCopy();
+                        }
+                    }
+                } catch (err) {
+                    document.body.removeChild(textArea);
+                    showTextToCopy();
+                }
+            };
+            
+            function showCopySuccess() {
+                const successMsg = document.createElement('div');
+                successMsg.innerHTML = '✅ Results copied to clipboard! You can now paste them into any document.';
+                successMsg.style.cssText = 'background: #e8f5e8; color: #2e7d32; padding: 10px; border-radius: 5px; margin: 10px 0; border: 1px solid #4caf50;';
+                popup.insertBefore(successMsg, popup.querySelector('button'));
+                
+                setTimeout(() => {
+                    if (successMsg.parentNode) {
+                        successMsg.remove();
+                    }
+                }, 3000);
+            }
+            
+            function showTextToCopy() {
+                const textArea = document.createElement('textarea');
+                textArea.value = window.testResults;
+                textArea.style.cssText = 'width: 100%; height: 200px; margin: 10px 0; font-family: monospace; font-size: 12px; border: 2px solid #667eea; border-radius: 5px; padding: 10px;';
+                textArea.readOnly = false;
+                
+                const copyDiv = document.createElement('div');
+                copyDiv.innerHTML = '<p><strong>📋 Select all text below and copy it (Ctrl+C or Cmd+C):</strong></p>';
+                copyDiv.appendChild(textArea);
+                
+                const existingButtons = popup.querySelector('button').parentNode;
+                popup.insertBefore(copyDiv, existingButtons);
+                
+                // Auto-select all text
+                setTimeout(() => {
+                    textArea.focus();
+                    textArea.select();
+                    textArea.setSelectionRange(0, textArea.value.length);
+                }, 100);
+            }
+            
+            window.closePopup = function() {
+                document.body.removeChild(popup);
+                document.body.removeChild(backdrop);
+            };
+        }
+        
+        // Add some interactive feedback
+        document.querySelectorAll('.answer-box').forEach(box => {
+            box.addEventListener('focus', function() {
+                this.style.borderColor = '#667eea';
+                this.style.boxShadow = '0 0 5px rgba(102, 126, 234, 0.3)';
+            });
+            
+            box.addEventListener('blur', function() {
+                this.style.borderColor = '#ddd';
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        // Add click functionality to fraction cards for ordering
+        document.querySelectorAll('.fraction-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const fractionText = this.textContent.trim();
+                
+                if (this.style.backgroundColor === 'rgb(255, 235, 59)') {
+                    this.style.backgroundColor = '#e8f4f8';
+                    selectedImproper.delete(fractionText);
+                } else {
+                    this.style.backgroundColor = '#ffeb3b';
+                    selectedImproper.add(fractionText);
+                }
+            });
+        });
+        
+        // Number line marker functionality
+        function addMarker(event, lineId) {
+            const numberLine = document.getElementById(lineId);
+            const rect = numberLine.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const percentage = (clickX / rect.width) * 100;
+            
+            // Limit to reasonable bounds
+            if (percentage < 0 || percentage > 100) return;
+            
+            // Create marker
+            const marker = document.createElement('div');
+            marker.className = 'user-marker';
+            marker.style.position = 'absolute';
+            marker.style.left = percentage + '%';
+            marker.style.top = '-15px';
+            marker.style.width = '0';
+            marker.style.height = '0';
+            marker.style.borderLeft = '8px solid transparent';
+            marker.style.borderRight = '8px solid transparent';
+            marker.style.borderTop = '15px solid #ff6b6b';
+            marker.style.transform = 'translateX(-50%)';
+            marker.style.cursor = 'pointer';
+            marker.style.zIndex = '10';
+            
+            // Add click to remove
+            marker.onclick = function(e) {
+                e.stopPropagation();
+                marker.remove();
+            };
+            
+            numberLine.appendChild(marker);
+        }
+        
+        function clearMarkers(lineId) {
+            const numberLine = document.getElementById(lineId);
+            const markers = numberLine.querySelectorAll('.user-marker');
+            markers.forEach(marker => marker.remove());
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'979bfc79020ed9b2',t:'MTc1Njk3MzE3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
